@@ -20,7 +20,7 @@ PHONE = "+91 9125642094"
 LOCATION = "Kushinagar, Uttar Pradesh"
 LINKEDIN = "https://www.linkedin.com/in/divakar-singh-3655702a6"
 GITHUB = "https://github.com/A-9721Divakar"
-RESUME_PATH = Path(__file__).parent / "assets" / "Divakar_Singh_Resume.pdf"
+RESUME_PATH = Path(__file__).parent / "Divakar_Singh_Resume.pdf"
 
 # ------------------------------------------------------------------
 # CONTENT  (edit here; the layout below reads from these lists)
@@ -65,7 +65,8 @@ PROJECTS = [
         "summary": "Cleaned and merged 3,463 Forest and Grassland bird-observation records, stored them "
                    "in PostgreSQL and built a Streamlit dashboard with KPIs, filters, charts and tables.",
         "problem": "Researchers needed to explore species distribution, observation trends and locations.",
-        "github": "", "live": "",
+        "github": "https://github.com/05divakar/Bird-Species-Observation-Analysis",
+        "live": "",
     },
     {
         "title": "Hotel Booking Analysis",
@@ -202,11 +203,13 @@ Power BI and Excel. I build dashboards, analyze business data and turn datasets 
             unsafe_allow_html=True,
         )
         b1, b2, b3, b4 = st.columns(4)
-        if RESUME_PATH.exists():
+        if RESUME_PATH.is_file():
             b1.download_button(
-                "⬇ Resume", RESUME_PATH.read_bytes(),
+                "Download resume", RESUME_PATH.read_bytes(),
                 file_name="Divakar_Singh_Resume.pdf", mime="application/pdf",
             )
+        else:
+            st.warning(f"Resume file not found: {RESUME_PATH.name}")
         b2.link_button("LinkedIn", LINKEDIN)
         b3.link_button("GitHub", GITHUB)
         b4.link_button("Email", f"mailto:{EMAIL}")
