@@ -19,7 +19,7 @@ EMAIL = "ds6642343@gmail.com"
 PHONE = "+91 9125642094"
 LOCATION = "Kushinagar, Uttar Pradesh"
 LINKEDIN = "https://www.linkedin.com/in/divakar-singh-3655702a6"
-GITHUB = "https://github.com/05divakar/Bird-Species-Observation-Analysis.git"
+GITHUB = "https://github.com/05divakar"
 RESUME_PATH = Path(__file__).parent / "Divakar_Singh_Resume.pdf"
 
 # ------------------------------------------------------------------
